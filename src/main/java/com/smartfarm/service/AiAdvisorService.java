@@ -58,7 +58,7 @@ public class AiAdvisorService {
                     .content();
             return new AiAdviceResponse(toSuggestions(reply));
         } catch (RuntimeException ex) {
-            log.warn("AI request failed: {}", ex.getClass().getSimpleName());
+            log.warn("AI request failed", ex);
             throw new AiUnavailableException(UNAVAILABLE);
         }
     }
