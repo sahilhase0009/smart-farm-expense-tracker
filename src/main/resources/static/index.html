@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Farm Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Smart Farm Expense Tracker</h1>
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#crops">Crops</a>
+    <a href="#expenses">Expenses</a>
+    <a href="#sales">Sales</a>
+    <a href="#advisor">AI Advisor</a>
+  </nav>
+</header>
+<main>
+  <p id="message" role="status" hidden></p>
+
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <div class="cards">
+      <div><span>Total Crops</span><strong id="totalCrops">0</strong></div>
+      <div><span>Total Expenses</span><strong id="totalExpenses">₹0</strong></div>
+      <div><span>Total Sales</span><strong id="totalSales">₹0</strong></div>
+      <div><span id="profitLabel">Profit or Loss</span><strong id="profit">₹0</strong></div>
+    </div>
+  </section>
+
+  <section id="crops">
+    <h2>Crops</h2>
+    <form data-type="crops">
+      <input type="hidden" name="id">
+      <label>Crop name <input name="cropName" required maxlength="100"></label>
+      <label>Season <input name="season" required maxlength="50" placeholder="Kharif 2026"></label>
+      <label>Area (acres) <input name="areaInAcres" type="number" min="0.01" step="0.01" required></label>
+      <button>Save crop</button> <button type="reset" class="secondary">Clear</button>
+    </form>
+    <div class="table"><table id="cropsTable"></table></div>
+  </section>
+
+  <section id="expenses">
+    <h2>Expenses</h2>
+    <form data-type="expenses">
+      <input type="hidden" name="id">
+      <label>Crop <select name="cropId" class="crop-select" required></select></label>
+      <label>Category <select name="category" required>
+        <option value="SEEDS">Seeds</option><option value="FERTILIZER">Fertilizer</option>
+        <option value="LABOUR">Labour</option><option value="IRRIGATION">Irrigation</option>
+        <option value="FUEL">Fuel</option><option value="OTHER">Other</option>
+      </select></label>
+      <label>Amount (₹) <input name="amount" type="number" min="0.01" step="0.01" required></label>
+      <label>Date <input name="expenseDate" type="date" required></label>
+      <label>Description <input name="description" maxlength="255"></label>
+      <button>Save expense</button> <button type="reset" class="secondary">Clear</button>
+    </form>
+    <label class="filter">Show expenses for <select id="expenseFilter"></select></label>
+    <div class="table"><table id="expensesTable"></table></div>
+  </section>
+
+  <section id="sales">
+    <h2>Sales</h2>
+    <form data-type="sales">
+      <input type="hidden" name="id">
+      <label>Crop <select name="cropId" class="crop-select" required></select></label>
+      <label>Amount (₹) <input name="amount" type="number" min="0.01" step="0.01" required></label>
+      <label>Date <input name="saleDate" type="date" required></label>
+      <button>Save sale</button> <button type="reset" class="secondary">Clear</button>
+    </form>
+    <label class="filter">Show sales for <select id="saleFilter"></select></label>
+    <div class="table"><table id="salesTable"></table></div>
+  </section>
+
+  <section id="advisor">
+    <h2>AI Advisor</h2>
+    <label class="filter">Crop <select id="adviceCrop"></select></label>
+    <div id="summary"></div>
+    <button id="adviceButton">Get AI Suggestions</button>
+    <p id="loading" hidden><span class="spinner"></span> Asking Gemini…</p>
+    <ul id="suggestions"></ul>
+    <small>AI text can be wrong. The totals above are calculated by the application.</small>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
